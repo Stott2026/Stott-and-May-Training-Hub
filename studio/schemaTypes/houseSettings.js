@@ -23,6 +23,15 @@ export const houseSettings = defineType({
   ],
   fields: [
     { ...line("houseName", "House name", "Shown in the top bar, browser tabs and sign-in pages.", 30, "The House"), group: "general" },
+    defineField({
+      name: "season",
+      title: "Seasonal decorations",
+      type: "string",
+      group: "general",
+      description: "Decorates the front door for the season. Christmas: falling snow, snow on the roof, twinkling lights and a wreath on the door. Choose None to take them down. Changes show within a minute or so of publishing.",
+      options: { list: [{ title: "None", value: "none" }, { title: "Christmas", value: "christmas" }], layout: "radio", direction: "horizontal" },
+      initialValue: "none",
+    }),
 
     { ...line("doorEyebrow", "Small label above the heading", "For example: Welcome to.", 30), group: "door" },
     { ...line("doorHeading", "Heading", "For example: The House.", 30), group: "door" },
