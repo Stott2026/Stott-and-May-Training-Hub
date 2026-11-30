@@ -65,6 +65,8 @@ export const queries = {
     "quickLinks": *[_id == "siteSettings"][0].quickLinks[]{ _key, label, url },
     // The button back to the House (the front door to every Stott and May tool), when it has an address.
     "house": *[_id == "siteSettings" && defined(houseUrl)][0]{ "url": houseUrl, "label": houseLabel },
+    // The House's seasonal decorations (The House → House settings): May wears a Santa hat at Christmas.
+    "season": *[_id == "houseSettings"][0].season,
     // Badges, levels and points (Badges and levels in the Studio). Missing means no gamification.
     "rewards": *[_id == "rewards"][0]{ title, intro, points, levels[]{ _key, title, points }, badges[]{ _key, rule, title, description, icon } }
   }`,

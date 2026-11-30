@@ -1,8 +1,7 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
-import Avatar from "./Avatar.jsx";
+import MayAvatar from "./MayAvatar.jsx";
 import { Icon } from "./icons.jsx";
-import { assetUrl } from "../lib/assetUrl.js";
 import { useMay } from "../lib/may.jsx";
 import { useSite } from "../lib/site.jsx";
 import { showMayConcept } from "./AskMayConcept.jsx";
@@ -12,7 +11,6 @@ import Eyebrow from "./Eyebrow.jsx";
 import "./AskMayConcept.css";
 import "./AskMay.css";
 
-const MAY_PHOTO = assetUrl("concepts/may.svg");
 const MAX_LENGTH = 2000;
 const MODES = [
   { id: "ask", label: "Ask", icon: "message-circle" },
@@ -33,7 +31,7 @@ export function MeetMayCard() {
   if (!may) return null;
   return (
     <Card className="may-card" accent="sky">
-      <Avatar src={MAY_PHOTO} alt="May, the training coach" size={88} />
+      <MayAvatar alt="May, the training coach" size={88} />
       <div className="may-card__body">
         <Eyebrow>Your training coach</Eyebrow>
         <h2 className="may-card__title">Ask May</h2>
@@ -201,14 +199,14 @@ export default function AskMay() {
     <>
       {!isOpen && (
         <button type="button" className="may-fab" onClick={() => open()}>
-          <Avatar src={MAY_PHOTO} size={44} />
+          <MayAvatar size={44} />
           <span>Ask May</span>
         </button>
       )}
       {isOpen && (
         <section className="may-live" role="dialog" aria-modal="false" aria-labelledby="may-live-title">
           <header className="may-panel__head">
-            <Avatar src={MAY_PHOTO} size={48} />
+            <MayAvatar size={48} />
             <div>
               <h2 id="may-live-title" className="may-panel__name">May</h2>
               <p className="may-panel__role">Your training coach</p>

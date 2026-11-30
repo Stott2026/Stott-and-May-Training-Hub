@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Link, useParams } from "react-router";
-import Avatar from "../components/Avatar.jsx";
+import MayAvatar from "../components/MayAvatar.jsx";
 import Button from "../components/Button.jsx";
 import CountUp from "../components/CountUp.jsx";
 import LoadState from "../components/LoadState.jsx";
@@ -9,7 +9,6 @@ import Confetti from "../components/games/Confetti.jsx";
 import GameArt from "../components/games/GameArt.jsx";
 import { Icon } from "../components/icons.jsx";
 import { useApi } from "../lib/api.js";
-import { assetUrl } from "../lib/assetUrl.js";
 import { useProgress } from "../lib/progress.jsx";
 import { shuffle, shuffleAnswers } from "../lib/shuffle.js";
 import { usePageTitle, useSite } from "../lib/site.jsx";
@@ -37,8 +36,6 @@ export const PLAYABLE = ["objection", "meeting", "rapid", "mistake", "counter"];
 export const isReady = (game) => !game.comingSoon && PLAYABLE.includes(game.kind) && (game.kind === "rapid" || (game.challenges ?? game.scenarios?.length ?? 0) > 0);
 const LEVELS = ["friendly", "tough", "brutal"];
 const LEVEL_FALLBACK = { friendly: "Friendly", tough: "Tough", brutal: "Brutal" };
-// May's picture, the same one as in Ask May.
-const MAY_PHOTO = assetUrl("concepts/may.svg");
 const MAX_TURNS = 5;
 
 // May's playbook line, with her [R1]-style citations taken out and listed as links instead.
@@ -80,7 +77,7 @@ export default function GamePage() {
 function MayBubble({ children, who, typing = false }) {
   return (
     <div className="game__say game__pop">
-      <span className="game__avatar"><Avatar src={MAY_PHOTO} size={48} /></span>
+      <span className="game__avatar"><MayAvatar size={48} /></span>
       <div>
         {who && <p className="game__who">{who}</p>}
         {typing ? (
@@ -610,7 +607,7 @@ function Rapid({ game, level, levelName, onAgain, onLevel }) {
       {streak >= 2 && <p key={streak} className="rapid__streak"><Icon name="flame" size={18} /> {streak} in a row</p>}
 
       <div className="game__say game__pop" key={q._id}>
-        <span className="game__avatar"><Avatar src={MAY_PHOTO} size={48} /></span>
+        <span className="game__avatar"><MayAvatar size={48} /></span>
         <h1 id="rapid-q" className="game__bubble rapid__question" ref={headingRef} tabIndex={-1}>{q.question}</h1>
       </div>
 
