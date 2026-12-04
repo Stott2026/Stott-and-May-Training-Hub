@@ -13,6 +13,7 @@ import { TagIcon } from "@sanity/icons/Tag";
 import { DesktopIcon } from "@sanity/icons/Desktop";
 import { PlugIcon } from "@sanity/icons/Plug";
 import { CheckmarkCircleIcon } from "@sanity/icons/CheckmarkCircle";
+import { DocumentTextIcon } from "@sanity/icons/DocumentText";
 
 // The menu editors see down the left of the Studio.
 export const structure = (S) =>
@@ -59,6 +60,14 @@ export const structure = (S) =>
           S.listItem().title("House settings").icon(CogIcon).child(S.document().schemaType("houseSettings").documentId("houseSettings")),
           S.documentTypeListItem("houseRoom").title("Rooms").icon(HomeIcon)
             .child(S.documentTypeList("houseRoom").title("Rooms").defaultOrdering([{ field: "order", direction: "asc" }])),
+          // Saved by the Interview Prep Pack's Client Pack library (the Drawing Room); read-only here.
+          S.listItem().title("Client Packs").icon(DocumentTextIcon).child(
+            S.list().title("Client Packs").items([
+              S.listItem().title("In the library").child(S.documentList().title("Client Packs").filter('_type == "clientPack" && archived != true').defaultOrdering([{ field: "_updatedAt", direction: "desc" }])),
+              S.listItem().title("Approved by client").child(S.documentList().title("Approved by client").filter('_type == "clientPack" && archived != true && status == "approved"').defaultOrdering([{ field: "_updatedAt", direction: "desc" }])),
+              S.listItem().title("Archived").child(S.documentList().title("Archived Client Packs").filter('_type == "clientPack" && archived == true').defaultOrdering([{ field: "_updatedAt", direction: "desc" }])),
+            ])
+          ),
         ])
       ),
     ]);

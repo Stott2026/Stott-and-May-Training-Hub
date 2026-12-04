@@ -20,5 +20,6 @@ import { houseRoom } from "./houseRoom.js";
 import { houseSettings } from "./houseSettings.js";
 import { game } from "./game.js";
 import { gamesPage } from "./gamesPage.js";
+import { clientPack } from "./clientPack.js";
 
-export const schemaTypes = [trainingModule, section, quizQuestion, value, category, homePage, libraryItem, libraryPage, managersPage, siteSettings, formDocument, formsPage, startHere, rewards, techTool, techPage, complianceCourse, compliancePage, houseRoom, houseSettings, game, gamesPage];
+export const schemaTypes = [trainingModule, section, quizQuestion, value, category, homePage, libraryItem, libraryPage, managersPage, siteSettings, formDocument, formsPage, startHere, rewards, techTool, techPage, complianceCourse, compliancePage, houseRoom, houseSettings, game, gamesPage, clientPack];
