@@ -15,7 +15,7 @@ export default function Certificate({ course, pass, name }) {
       <article className="certificate" aria-labelledby="certificate-title">
         <div className="certificate__band" aria-hidden="true" />
         <div className="certificate__top">
-          <Logo size={44} />
+          <Logo size={52} />
           <span className="certificate__org">{fullName}</span>
         </div>
         <p className="certificate__eyebrow">Certificate of completion</p>

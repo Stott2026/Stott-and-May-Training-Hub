@@ -39,7 +39,7 @@ export default function AppShell({ productName = "Training Hub", navItems = [], 
       <header className="topnav" ref={header}>
         <div className="container topnav__inner">
           <Link to="/" className="topnav__brand">
-            <Logo size={36} />
+            <Logo size={44} />
             <span className="topnav__product">{productName}</span>
           </Link>
           <nav aria-label="Main" className="topnav__nav">
